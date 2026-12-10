@@ -1,1 +1,1 @@
-# fluppycart
+Deploy as a static Cloudflare Pages project. Upload this folder contents to GitHub, choose no framework, no build command, output directory /. For Workers static assets use wrangler.jsonc. Before launch add real contact details, review formulas and policies, expand original guides, and configure consent and ads.txt only after receiving your publisher ID. Marketplace fees and exchange rates are manual. No live APIs.
