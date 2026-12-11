@@ -10,18 +10,26 @@ jobs:
       - name: Submit live sitemap URLs
         run: |
           python3 - <<'PY'
-          import urllib.request, xml.etree.ElementTree as ET, json
+          import urllib.request, urllib.error, xml.etree.ElementTree as ET, json
+          def fetch(url, data=None):
+              print('Request:', url, flush=True)
+              req = urllib.request.Request(url, data=data, headers={'User-Agent':'FluppyCart-IndexNow/1.0','Content-Type':'application/json; charset=utf-8'})
+              try:
+                  return urllib.request.urlopen(req, timeout=60)
+              except urllib.error.HTTPError as e:
+                  print('HTTP error:', e.code, 'URL:', e.url, 'Body:', e.read(1000).decode(errors='replace'), flush=True)
+                  raise
           host = 'fluppycart.in'
           key = 'a72f4c9e8b314d6fa05c29e781b643df'
           base = 'https://' + host
-          with urllib.request.urlopen(base + '/' + key + '.txt', timeout=30) as r:
+          with fetch(base + '/' + key + '.txt') as r:
               assert r.read().decode().strip() == key, 'Verification key not deployed'
-          with urllib.request.urlopen(base + '/sitemap.xml', timeout=30) as r:
+          with fetch(base + '/sitemap.xml') as r:
               root = ET.fromstring(r.read())
           urls = [e.text for e in root.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if e.text and e.text.startswith(base + '/')]
           assert urls, 'No URLs found'
           payload = json.dumps(dict(host=host,key=key,keyLocation=base+'/'+key+'.txt',urlList=urls)).encode()
           req = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload, headers={'Content-Type':'application/json; charset=utf-8'})
-          with urllib.request.urlopen(req, timeout=60) as r:
+          with fetch('https://api.indexnow.org/indexnow', payload) as r:
               print('IndexNow response:', r.status, 'URLs:', len(urls))
           PY
