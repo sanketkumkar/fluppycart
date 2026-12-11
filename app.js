@@ -9,3 +9,6 @@ const panel=document.createElement('section');panel.setAttribute('aria-label','A
 function choose(v){choice=v;try{localStorage.setItem(key,v)}catch(e){}panel.hidden=true;if(v==='yes'){window['ga-disable-'+id]=false;start();if(window.gtag)gtag('consent','update',{analytics_storage:'granted'})}else{window['ga-disable-'+id]=true;if(window.gtag)gtag('consent','update',{analytics_storage:'denied'});for(const part of document.cookie.split(';')){const n=part.split('=')[0].trim();if(n==='_ga'||n.startsWith('_ga_')){for(const d of ['', ';domain='+location.hostname,';domain=.'+location.hostname])document.cookie=n+'=;Max-Age=0;path=/'+d}}}}
 panel.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.choice)));const pref=document.createElement('button');pref.type='button';pref.textContent='Analytics preferences';pref.addEventListener('click',()=>{panel.hidden=false});(document.querySelector('footer')||document.body).append(pref);panel.hidden=choice==='yes'||choice==='no';if(choice==='yes')start();else window['ga-disable-'+id]=true;
 })();
+
+/* Shared favicon for all pages */
+if (!document.querySelector('link[rel="icon"]')) { const icon = document.createElement('link'); icon.rel='icon'; icon.type='image/svg+xml'; icon.href='/favicon.svg'; document.head.appendChild(icon); }
