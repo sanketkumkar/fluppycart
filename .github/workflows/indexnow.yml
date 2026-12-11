@@ -1,0 +1,27 @@
+name: IndexNow
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit live sitemap URLs
+        run: |
+          python3 - <<'PY'
+          import urllib.request, xml.etree.ElementTree as ET, json
+          host = 'fluppycart.in'
+          key = 'a72f4c9e8b314d6fa05c29e781b643df'
+          base = 'https://' + host
+          with urllib.request.urlopen(base + '/' + key + '.txt', timeout=30) as r:
+              assert r.read().decode().strip() == key, 'Verification key not deployed'
+          with urllib.request.urlopen(base + '/sitemap.xml', timeout=30) as r:
+              root = ET.fromstring(r.read())
+          urls = [e.text for e in root.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if e.text and e.text.startswith(base + '/')]
+          assert urls, 'No URLs found'
+          payload = json.dumps(dict(host=host,key=key,keyLocation=base+'/'+key+'.txt',urlList=urls)).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload, headers={'Content-Type':'application/json; charset=utf-8'})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              print('IndexNow response:', r.status, 'URLs:', len(urls))
+          PY
