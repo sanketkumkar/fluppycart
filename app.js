@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s); if(localStorage.theme==='dark')document.body.classList.add('dark'); $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.theme=document.body.classList.contains('dark')?'dark':'light'}; if($('#search'))$('#search').oninput=e=>{document.querySelectorAll('.tile').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))};
 
 ;(()=>{
-const id='G-RGXK662XPW', key='fluppy_analytics_consent';
+const id='G-ZNTWYRRY66', key='fluppy_analytics_consent';
 let choice=null, loaded=false;
 try{choice=localStorage.getItem(key)}catch(e){}
 function start(){if(loaded)return;loaded=true;window['ga-disable-'+id]=false;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(s)}
